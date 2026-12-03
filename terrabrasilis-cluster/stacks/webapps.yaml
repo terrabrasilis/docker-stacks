@@ -4,7 +4,7 @@ version: '3.4'
 services:
 
   prodes-mcr-webapp:
-    image: terrabrasilis/prodes-mcr-webapp:v0.0.3
+    image: terrabrasilis/prodes-mcr-webapp:v0.0.5
     networks:
       - proxy
     ports:
