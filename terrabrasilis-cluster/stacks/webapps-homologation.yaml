@@ -3,28 +3,6 @@ version: '3.4'
 
 services:
 
-  prodes-mcr-webapp-h:
-    image: terrabrasilis/prodes-mcr-webapp:v0.0.2
-    networks:
-      - proxy
-    ports:
-      - "80"
-    configs:
-      - source: config.inc.php
-        target: /var/www/html/config.inc.php
-        mode: 0644
-    volumes:
-      - /data/homologation/prodes-mcr-app/dados:/var/www/html/dados
-      - /data/homologation/prodes-mcr-app/log:/var/www/html/log
-      - /data/homologation/prodes-mcr-app/session:/var/www/html/session
-    deploy:
-      replicas: 1
-      restart_policy:
-        condition: any
-        delay: 5s
-        max_attempts: 3
-        window: 120s
-
   sinaveg-dashboard-h:
     image: terrabrasilis/sinaveg-dashboard:1.3.0
     networks:
@@ -123,8 +101,6 @@ configs:
   secrets.toml:
     external: true
   config_v1.toml:
-    external: true
-  config.inc.php:
     external: true
 
 secrets:
