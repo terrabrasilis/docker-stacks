@@ -147,6 +147,29 @@ services:
         max_attempts: 3
         window: 120s
 
+  # PRODES x CAR
+  php2carxprodes:
+    image: terrabrasilis/php2carxprodes:1.0
+    hostname: php2carxprodes
+    environment:
+      DB_HOST_FILE: /run/secrets/php2carxprodes.host
+      DB_PORT: "5433"
+      DB_NAME_FILE: /run/secrets/php2carxprodes.db_name
+      DB_USER_FILE: /run/secrets/php2carxprodes.user
+      DB_PASSWORD_FILE: /run/secrets/php2carxprodes.password
+      DB_CONNECT_TIMEOUT: "10"
+    secrets:
+      - php2carxprodes.host
+      - php2carxprodes.db_name
+      - php2carxprodes.user
+      - php2carxprodes.password
+    networks:
+      - backgroundtask
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: none
+
 networks:
   backgroundtask:
     external: false
@@ -193,4 +216,12 @@ secrets:
   ftp.host.censipam:
     external: true
   ftp.path.censipam:
+    external: true
+  php2carxprodes.host:
+    external: true
+  php2carxprodes.db_name:
+    external: true
+  php2carxprodes.user:
+    external: true
+  php2carxprodes.password:
     external: true
