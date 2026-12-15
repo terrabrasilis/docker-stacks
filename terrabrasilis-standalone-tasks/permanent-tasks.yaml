@@ -9,8 +9,8 @@ services:
     image: terrabrasilis/daily-deter-for-ibama:v1.3.8
     hostname: deter.amazonia.for.ibama
     volumes:
-      - /data/deter-auth/deter-ibama:/data/files
-      - /data/deter-auth/logs:/logs
+      - /data/deter-auth-deprecated/deter-ibama:/data/files
+      - /data/deter-auth-deprecated/logs:/logs
     environment:
       POSTGRES_HOST_FILE: /run/secrets/postgres.host.deter_r
       POSTGRES_PORT_FILE: /run/secrets/postgres.port.deter_r
@@ -62,8 +62,8 @@ services:
     image: terrabrasilis/daily-deter-for-ibama:v1.3.8
     hostname: deter.cerrado.for.ibama
     volumes:
-      - /data/deter-auth/deter-ibama:/data/files
-      - /data/deter-auth/logs:/logs
+      - /data/deter-auth-deprecated/deter-ibama:/data/files
+      - /data/deter-auth-deprecated/logs:/logs
     environment:
       POSTGRES_HOST_FILE: /run/secrets/postgres.host.deter_cerrado_ibama
       POSTGRES_PORT_FILE: /run/secrets/postgres.port.deter_cerrado_ibama
