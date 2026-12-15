@@ -3,8 +3,9 @@ version: '3.4'
 
 services:
   
+  # TASK TO SEND FILES TO FTP OLD SERVICE
   # from git repository: https://github.com/terrabrasilis/daily-deter-for-ibama.git
-  deter_amazonia_for_ibama:
+  deter_amazonia_for_ibama_deprecated:
     image: terrabrasilis/daily-deter-for-ibama:v1.3.8
     hostname: deter.amazonia.for.ibama
     volumes:
@@ -55,8 +56,9 @@ services:
         max_attempts: 3
         window: 120s
 
+  # TASK TO SEND FILES TO FTP OLD SERVICE
   # from git repository: https://github.com/terrabrasilis/daily-deter-for-ibama.git
-  deter_cerrado_for_ibama:
+  deter_cerrado_for_ibama_deprecated:
     image: terrabrasilis/daily-deter-for-ibama:v1.3.8
     hostname: deter.cerrado.for.ibama
     volumes:
@@ -94,6 +96,116 @@ services:
       - ftp.pass.censipam
       - ftp.host.censipam
       - ftp.path.censipam
+      - www_private_key
+      - www_user
+      - www_path
+    networks:
+      - backgroundtask
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+
+  # ##################
+  # TASK TO SEND FILES TO SFTP NEW SERVICE
+  # from git repository: https://github.com/terrabrasilis/daily-deter-for-ibama.git
+  deter_amazonia_for_ibama:
+    image: terrabrasilis/daily-deter-for-ibama:v1.3.9
+    hostname: deter.amazonia.for.ibama
+    volumes:
+      - /data/deter-auth/deter-ibama:/data/files
+      - /data/deter-auth/logs:/logs
+    environment:
+      POSTGRES_HOST_FILE: /run/secrets/postgres.host.deter_r
+      POSTGRES_PORT_FILE: /run/secrets/postgres.port.deter_r
+      POSTGRES_USER_FILE: /run/secrets/postgres.user.deter_r
+      POSTGRES_PASS_FILE: /run/secrets/postgres.pass.deter_r
+      POSTGRES_DB_FILE: /run/secrets/postgres.db.deter_r
+      POSTGRES_SCHEMA_FILE: /run/secrets/postgres.schema.deter_r
+      POSTGRES_TABLE_FILE: /run/secrets/postgres.table.deter_r
+      FTP_USER_FILE: /run/secrets/ftp.user.ibama
+      FTP_PASS_FILE: /run/secrets/ftp.pass.ibama
+      FTP_HOST_FILE: /run/secrets/ftp.host.ibama
+      FTP_PATH_FILE: /run/secrets/ftp.path.ibama
+      WWW1_USER_FILE: /run/secrets/www_user
+      WWW1_PATH_FILE: /run/secrets/www_path
+      WWW1_PRIVATE_KEY_FILE: /run/secrets/www_private_key
+      WWW1_HOST: pve10.dpi.inpe.br
+      CONTROL_BASE_URL: "http://www.dpi.inpe.br/fipcerrado/deter2ibama/dados/controle"
+      SUFFIX_PROJECT: amz
+      PREFIX_CONTROL_FILE: deter
+      IBAMA_REF_DATE: '2025-08-01'
+      FTP_PROTOCOL: sftp
+    secrets:
+      - postgres.port.deter_r
+      - postgres.db.deter_r
+      - postgres.host.deter_r
+      - postgres.user.deter_r
+      - postgres.pass.deter_r
+      - postgres.table.deter_r
+      - postgres.schema.deter_r
+      - ftp.user.ibama
+      - ftp.pass.ibama
+      - ftp.host.ibama
+      - ftp.path.ibama
+      - www_private_key
+      - www_user
+      - www_path
+    networks:
+      - backgroundtask
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+
+  # ##################
+  # TASK TO SEND FILES TO SFTP NEW SERVICE
+  # from git repository: https://github.com/terrabrasilis/daily-deter-for-ibama.git
+  deter_cerrado_for_ibama:
+    image: terrabrasilis/daily-deter-for-ibama:v1.3.9
+    hostname: deter.cerrado.for.ibama
+    volumes:
+      - /data/deter-auth/deter-ibama:/data/files
+      - /data/deter-auth/logs:/logs
+    environment:
+      POSTGRES_HOST_FILE: /run/secrets/postgres.host.deter_cerrado_ibama
+      POSTGRES_PORT_FILE: /run/secrets/postgres.port.deter_cerrado_ibama
+      POSTGRES_USER_FILE: /run/secrets/postgres.user.deter_cerrado_ibama
+      POSTGRES_PASS_FILE: /run/secrets/postgres.pass.deter_cerrado_ibama
+      POSTGRES_DB_FILE: /run/secrets/postgres.db.deter_cerrado_ibama
+      POSTGRES_SCHEMA_FILE: /run/secrets/postgres.schema.deter_cerrado_ibama
+      POSTGRES_TABLE_FILE: /run/secrets/postgres.table.deter_cerrado_ibama
+      FTP_USER_FILE: /run/secrets/ftp.user.ibama
+      FTP_PASS_FILE: /run/secrets/ftp.pass.ibama
+      FTP_HOST_FILE: /run/secrets/ftp.host.ibama
+      FTP_PATH_FILE: /run/secrets/ftp.path.ibama
+      WWW1_USER_FILE: /run/secrets/www_user
+      WWW1_PATH_FILE: /run/secrets/www_path
+      WWW1_PRIVATE_KEY_FILE: /run/secrets/www_private_key
+      WWW1_HOST: pve10.dpi.inpe.br
+      CONTROL_BASE_URL: "http://www.dpi.inpe.br/fipcerrado/deter2ibama/dados/controle"
+      SUFFIX_PROJECT: cerrado
+      PREFIX_CONTROL_FILE: deter_cerrado
+      IBAMA_REF_DATE: '2025-08-01'
+      FTP_PROTOCOL: sftp
+    secrets:
+      - postgres.port.deter_cerrado_ibama
+      - postgres.db.deter_cerrado_ibama
+      - postgres.host.deter_cerrado_ibama
+      - postgres.user.deter_cerrado_ibama
+      - postgres.pass.deter_cerrado_ibama
+      - postgres.table.deter_cerrado_ibama
+      - postgres.schema.deter_cerrado_ibama
+      - ftp.user.ibama
+      - ftp.pass.ibama
+      - ftp.host.ibama
+      - ftp.path.ibama
       - www_private_key
       - www_user
       - www_path
@@ -208,6 +320,14 @@ secrets:
   postgres.table.deter_cerrado_ibama:
     external: true
   postgres.schema.deter_cerrado_ibama:
+    external: true
+  ftp.user.ibama:
+    external: true
+  ftp.pass.ibama:
+    external: true
+  ftp.host.ibama:
+    external: true
+  ftp.path.ibama:
     external: true
   ftp.user.censipam:
     external: true
