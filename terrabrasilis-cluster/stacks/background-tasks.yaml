@@ -178,6 +178,21 @@ services:
         max_attempts: 3
         window: 120s
 
+  # to export GPKG files to download in MCR App
+  mcr-export-task:
+    image: terrabrasilis/mcr-export-task:v0.0.1
+    secrets:
+      - mcr.db.credentials
+    volumes:
+      - '/data/prodes-mcr-app/dados:/data'
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+        max_attempts: 3
+        window: 60s
+
 # configuration files in Portainer
 configs:
   ssmtp-tb.conf:
@@ -186,6 +201,8 @@ configs:
     external: true
 
 secrets:
+  mcr.db.credentials:
+    external: true
   google.mail.user:
     external: true
   google.mail.pass:
