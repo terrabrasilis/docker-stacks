@@ -261,7 +261,7 @@ services:
 
   # PRODES x CAR
   php2carxprodes:
-    image: terrabrasilis/php2carxprodes:1.0
+    image: terrabrasilis/php2carxprodes:1.7
     hostname: php2carxprodes
     environment:
       DB_HOST_FILE: /run/secrets/php2carxprodes.host
